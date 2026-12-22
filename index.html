@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marcador en vivo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="controlApp" class="control-app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Producción deportiva</p>
+        <h1>Marcador en vivo</h1>
+      </div>
+      <div class="top-actions">
+        <button id="openOverlay" class="btn secondary" type="button">Abrir overlay</button>
+        <button id="resetMatch" class="btn danger" type="button">Nuevo partido</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Secciones">
+      <button class="tab active" data-tab="control">Marcador</button>
+      <button class="tab" data-tab="matches">Partidos y resultados</button>
+    </nav>
+
+    <section id="control" class="tab-panel active">
+      <div class="grid-layout">
+        <section class="card preview-card">
+          <div class="card-title">
+            <h2>Vista previa</h2>
+            <span id="statusBadge" class="badge">En pausa</span>
+          </div>
+          <div class="preview">
+            <div class="preview-field">
+              <div class="preview-scoreboard">
+                <div class="preview-team"><span id="previewHome">LOCAL</span><strong id="previewHomeScore">0</strong></div>
+                <div class="preview-clock"><strong id="previewTime">00:00</strong><span id="previewPeriod">1° TIEMPO</span></div>
+                <div class="preview-team away"><strong id="previewAwayScore">0</strong><span id="previewAway">VISITANTE</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card settings-card">
+          <h2>Configuración</h2>
+          <div class="form-grid">
+            <label>Equipo local<input id="homeTeam" value="Local" maxlength="30"></label>
+            <label>Equipo visitante<input id="awayTeam" value="Visitante" maxlength="30"></label>
+            <label>Duración (minutos)<input id="duration" type="number" min="1" max="240" value="90"></label>
+            <label>Período
+              <select id="period">
+                <option value="1° TIEMPO">1° TIEMPO</option>
+                <option value="2° TIEMPO">2° TIEMPO</option>
+                <option value="PRÓRROGA">PRÓRROGA</option>
+                <option value="PENALES">PENALES</option>
+              </select>
+            </label>
+          </div>
+          <label class="check-label"><input id="showOverlay" type="checkbox" checked> Mostrar overlay</label>
+        </section>
+
+        <section class="card timer-card">
+          <h2>Cronómetro</h2>
+          <div id="controlTime" class="big-time">00:00</div>
+          <div class="actions centered">
+            <button id="timerToggle" class="btn good" type="button">Iniciar</button>
+            <button id="timerReset" class="btn secondary" type="button">Reiniciar</button>
+          </div>
+        </section>
+
+        <section class="card score-card">
+          <h2>Marcador</h2>
+          <div class="score-controls">
+            <div class="score-team">
+              <span id="homeControlName">Local</span>
+              <div class="score-buttons"><button class="score-btn" data-team="home" data-change="-1" type="button">−</button><strong id="homeScore">0</strong><button class="score-btn" data-team="home" data-change="1" type="button">+</button></div>
+            </div>
+            <div class="score-team">
+              <span id="awayControlName">Visitante</span>
+              <div class="score-buttons"><button class="score-btn" data-team="away" data-change="-1" type="button">−</button><strong id="awayScore">0</strong><button class="score-btn" data-team="away" data-change="1" type="button">+</button></div>
+            </div>
+          </div>
+          <button id="saveMatch" class="btn full" type="button">Guardar partido en resultados</button>
+        </section>
+      </div>
+    </section>
+
+    <section id="matches" class="tab-panel">
+      <div class="section-heading">
+        <div><h2>Partidos y resultados</h2><p class="muted">Historial guardado en este navegador.</p></div>
+        <button id="clearMatches" class="btn danger" type="button">Eliminar historial</button>
+      </div>
+      <div class="card table-card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Fecha</th><th>Local</th><th>Resultado</th><th>Visitante</th><th>Estado</th></tr></thead>
+            <tbody id="matchesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section id="overlay" class="overlay" aria-label="Overlay del marcador">
+    <div class="overlay-scoreboard">
+      <div class="overlay-team"><span id="overlayHome">LOCAL</span><strong id="overlayHomeScore">0</strong></div>
+      <div class="overlay-clock"><strong id="overlayTime">00:00</strong><small id="overlayPeriod">1° TIEMPO</small></div>
+      <div class="overlay-team away"><strong id="overlayAwayScore">0</strong><span id="overlayAway">VISITANTE</span></div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
